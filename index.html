@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday! ✨</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS RESET & VARIABLES --- */
+        :root {
+            --primary: #ff00cc;
+            --secondary: #333399;
+            --accent: #00ffcc;
+            --glass: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #1a0b2e 0%, #4a148c 50%, #ff00cc 100%);
+            color: white;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* --- 1. THE LOCK SCREEN (The Surprise) --- */
+        #lock-screen {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background: radial-gradient(circle at center, #2b1055, #000);
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.8s ease-in-out, opacity 0.8s ease-in-out;
+        }
+
+        .lock-content {
+            text-align: center;
+            z-index: 2;
+        }
+
+        .lock-content h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            background: linear-gradient(to right, #fff, #ff00cc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 30px;
+        }
+
+        .magic-btn {
+            padding: 20px 50px;
+            font-size: 1.5rem;
+            background: transparent;
+            color: white;
+            border: 2px solid #ff00cc;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 20px #ff00cc;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: bold;
+            animation: pulse 1.5s infinite;
+        }
+
+        .magic-btn:hover {
+            background: #ff00cc;
+            box-shadow: 0 0 50px #ff00cc;
+            transform: scale(1.1);
+        }
+
+        /* --- 2. BACKGROUND ANIMATION (Particles) --- */
+        .particles {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: float 10s infinite linear;
+        }
+
+        /* --- 3. MAIN WEBSITE CONTENT --- */
+        #main-site {
+            opacity: 0; /* Hidden until unlocked */
+            transition: opacity 1s ease 0.5s;
+        }
+
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        header h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 5rem;
+            text-shadow: 0 0 20px rgba(255, 0, 204, 0.8);
+            margin: 0;
+            animation: floatText 3s ease-in-out infinite;
+        }
+
+        header p { font-size: 1.5rem; letter-spacing: 3px; margin-top: 10px; color: #ddd; }
+
+        /* GLASS CARDS */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 50px;
+            margin-bottom: 60px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            transform: translateY(50px);
+            opacity: 0;
+            transition: 0.8s all ease;
+        }
+
+        .glass-card.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: #ff00cc;
+            margin-bottom: 20px;
+            text-shadow: 0 5px 10px rgba(0,0,0,0.5);
+        }
+
+        p.text-body {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        /* 3D PHOTO GALLERY */
+        .gallery-grid {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .photo-frame {
+            width: 250px;
+            height: 300px;
+            border: 10px solid white;
+            border-bottom: 40px solid white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            transition: 0.4s;
+            cursor: pointer;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+
+        .photo-frame:hover {
+            transform: scale(1.1) rotate(-3deg);
+            z-index: 10;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        /* VIDEO */
+        .video-wrapper {
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid rgba(255,255,255,0.3);
+            box-shadow: 0 0 30px rgba(255, 0, 204, 0.3);
+        }
+
+        video { width: 100%; display: block; }
+
+        footer { text-align: center; padding: 50px; color: rgba(255,255,255,0.6); }
+
+        /* ANIMATIONS */
+        @keyframes pulse { 0% { transform: scale(1); box-shadow: 0 0 20px #ff00cc; } 50% { transform: scale(1.05); box-shadow: 0 0 50px #ff00cc; } 100% { transform: scale(1); box-shadow: 0 0 20px #ff00cc; } }
+        @keyframes floatText { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        @keyframes float { 0% { transform: translateY(100vh) scale(0); opacity: 0; } 50% { opacity: 1; } 100% { transform: translateY(-10vh) scale(1); opacity: 0; } }
+
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="lock-screen">
+        <div class="lock-content">
+            <h1>A Surprise for You...</h1>
+            <p style="margin-bottom: 40px; font-size: 1.2rem;">Are you ready to see it?</p>
+            <button class="magic-btn" onclick="unlockSurprise()">✨ OPEN SURPRISE ✨</button>
+        </div>
+    </div>
+
+    <div class="particles" id="particle-container"></div>
+
+    <div id="main-site">
+        
+        <header>
+            <h1>Happy Birthday, Sister!</h1>
+            <p>"My first friend. My forever family."</p>
+        </header>
+
+        <div class="container">
+            <div class="glass-card">
+                <h2>For You</h2>
+                <p class="text-body">"From childhood laughs to growing dreams, you’ve been my constant in between. Through every fight, through every tear, I’ll always stand right here."</p>
+                <hr style="border:0; border-top: 1px solid rgba(255,255,255,0.2); margin: 20px 0;">
+                <p class="text-body">"You carry strength you don’t yet see, kindness flows so naturally. The world feels safer, warmer too, simply because it has you."</p>
+            </div>
+
+            <div class="glass-card">
+                <h2>Why You Mean So Much</h2>
+                <p class="text-body">You’re not just my sister—you’re a piece of my heart. Watching you grow has been one of the greatest privileges of my life.</p>
+                <p class="text-body">Your smile, your courage, your kindness—everything about you makes me proud. I promise to protect you, support you, and cheer for you, always.</p>
+            </div>
+
+            <div class="glass-card">
+                <h2>Our Memories</h2>
+                <div class="gallery-grid">
+                    <div class="photo-frame"><img src="image1.jpg" alt="Memory 1"></div>
+                    <div class="photo-frame"><img src="image2.jpg" alt="Memory 2"></div>
+                    <div class="photo-frame"><img src="image3.jpg" alt="Memory 3"></div>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <h2>A Message From Me</h2>
+                <p class="text-body">I don’t say this enough, but you mean more to me than words can explain. You’ve been my little sister, my responsibility, my pride, and my joy.</p>
+                <p class="text-body" style="color: #ff00cc; font-weight: bold;">Happy Birthday, champ. 🤍</p>
+                <br>
+                <div class="video-wrapper">
+                    <video controls>
+                        <source src="video.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Made with ❤️ by your Brother</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <script>
+        // 1. GENERATE BACKGROUND PARTICLES (Pure CSS/JS - No external library needed)
+        const particleContainer = document.getElementById('particle-container');
+        for (let i = 0; i < 50; i++) {
+            const p = document.createElement('div');
+            p.classList.add('particle');
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.width = Math.random() * 10 + 2 + 'px';
+            p.style.height = p.style.width;
+            p.style.animationDuration = Math.random() * 5 + 5 + 's';
+            p.style.animationDelay = Math.random() * 5 + 's';
+            particleContainer.appendChild(p);
+        }
+
+        // 2. SCROLL REVEAL (Simple version)
+        window.addEventListener('scroll', reveal);
+        function reveal() {
+            var reveals = document.querySelectorAll('.glass-card');
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add('visible');
+                }
+            }
+        }
+
+        // 3. THE UNLOCK FUNCTION (Guaranteed to work)
+        function unlockSurprise() {
+            const lockScreen = document.getElementById('lock-screen');
+            const mainSite = document.getElementById('main-site');
+            const music = document.getElementById('bg-music');
+
+            // A. Remove Lock Screen Immediately
+            lockScreen.style.transform = 'translateY(-100vh)';
+            
+            // B. Show Main Site
+            mainSite.style.opacity = '1';
+
+            // C. Trigger Scroll Reveal once immediately
+            setTimeout(reveal, 500);
+
+            // D. Try to play music (Safe Mode)
+            if (music) {
+                music.volume = 0.5;
+                music.play().catch(e => console.log("Music auto-play blocked or file missing"));
+            }
+
+            // E. Shoot Confetti (Safe Mode)
+            try {
+                var duration = 3 * 1000;
+                var end = Date.now() + duration;
+
+                (function frame() {
+                    confetti({
+                        particleCount: 5,
+                        angle: 60,
+                        spread: 55,
+                        origin: { x: 0 }
+                    });
+                    confetti({
+                        particleCount: 5,
+                        angle: 120,
+                        spread: 55,
+                        origin: { x: 1 }
+                    });
+
+                    if (Date.now() < end) {
+                        requestAnimationFrame(frame);
+                    }
+                }());
+            } catch (e) {
+                console.log("Confetti offline");
+            }
+        }
+    </script>
+</body>
+</html>
